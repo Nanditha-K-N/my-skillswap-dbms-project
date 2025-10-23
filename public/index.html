@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SkillSwap - Exchange Skills, Grow Together</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="container">
+            <div class="nav-brand">
+                <h1>🔄 SkillSwap</h1>
+            </div>
+            <div class="nav-links" id="navLinks">
+                <a href="#home">Home</a>
+                <a href="#skills">Browse Skills</a>
+                <a href="#about">About</a>
+                <a href="#" onclick="showLogin()">Login</a>
+                <a href="#" onclick="showRegister()" class="btn-primary">Sign Up</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero" id="home">
+        <div class="container">
+            <div class="hero-content">
+                <h1>Exchange Skills, Grow Together</h1>
+                <p>Connect with people who want to learn what you know, and teach you what they know.</p>
+                <div class="hero-buttons">
+                    <button class="btn btn-primary" onclick="showRegister()">Get Started</button>
+                    <button class="btn btn-secondary" onclick="scrollToSkills()">Browse Skills</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Skills Section -->
+    <section class="skills-section" id="skills">
+        <div class="container">
+            <h2>Popular Skills</h2>
+            <div class="skills-grid" id="skillsGrid">
+                <div class="skill-card">
+                    <div class="skill-icon">🍳</div>
+                    <h3>Cooking</h3>
+                    <p>12 users offering</p>
+                </div>
+                <div class="skill-card">
+                    <div class="skill-icon">🧘</div>
+                    <h3>Yoga</h3>
+                    <p>8 users offering</p>
+                </div>
+                <div class="skill-card">
+                    <div class="skill-icon">🎨</div>
+                    <h3>Painting</h3>
+                    <p>15 users offering</p>
+                </div>
+                <div class="skill-card">
+                    <div class="skill-icon">🌱</div>
+                    <h3>Gardening</h3>
+                    <p>10 users offering</p>
+                </div>
+                <div class="skill-card">
+                    <div class="skill-icon">🎤</div>
+                    <h3>Public Speaking</h3>
+                    <p>6 users offering</p>
+                </div>
+                <div class="skill-card">
+                    <div class="skill-icon">📸</div>
+                    <h3>Photography</h3>
+                    <p>9 users offering</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- How It Works -->
+    <section class="how-it-works">
+        <div class="container">
+            <h2>How It Works</h2>
+            <div class="steps-grid">
+                <div class="step">
+                    <div class="step-number">1</div>
+                    <h3>Create Profile</h3>
+                    <p>Sign up and list skills you can teach and want to learn</p>
+                </div>
+                <div class="step">
+                    <div class="step-number">2</div>
+                    <h3>Find Matches</h3>
+                    <p>Browse users and find perfect skill exchange partners</p>
+                </div>
+                <div class="step">
+                    <div class="step-number">3</div>
+                    <h3>Connect & Learn</h3>
+                    <p>Meet up and start exchanging skills</p>
+                </div>
+                <div class="step">
+                    <div class="step-number">4</div>
+                    <h3>Leave Feedback</h3>
+                    <p>Rate your experience and build your reputation</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Login Modal -->
+    <div id="loginModal" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="closeModal('loginModal')">&times;</span>
+            <h2>Welcome Back!</h2>
+            <form id="loginForm" onsubmit="handleLogin(event)">
+                <div class="form-group">
+                    <label for="loginEmail">Email</label>
+                    <input type="email" id="loginEmail" required>
+                </div>
+                <div class="form-group">
+                    <label for="loginPassword">Password</label>
+                    <input type="password" id="loginPassword" required>
+                </div>
+                <button type="submit" class="btn btn-primary btn-block">Login</button>
+                <p class="form-footer">Don't have an account? <a href="#" onclick="showRegister()">Sign up</a></p>
+            </form>
+        </div>
+    </div>
+
+    <!-- Register Modal -->
+    <div id="registerModal" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="closeModal('registerModal')">&times;</span>
+            <h2>Join SkillSwap</h2>
+            <form id="registerForm" onsubmit="handleRegister(event)">
+                <div class="form-group">
+                    <label for="registerName">Full Name</label>
+                    <input type="text" id="registerName" required>
+                </div>
+                <div class="form-group">
+                    <label for="registerEmail">Email</label>
+                    <input type="email" id="registerEmail" required>
+                </div>
+                <div class="form-group">
+                    <label for="registerPassword">Password</label>
+                    <input type="password" id="registerPassword" required>
+                </div>
+                <div class="form-group">
+                    <label for="registerCity">City</label>
+                    <input type="text" id="registerCity" required>
+                </div>
+                <div class="form-group">
+                    <label for="registerBio">Bio</label>
+                    <textarea id="registerBio" rows="3" placeholder="Tell us about yourself..."></textarea>
+                </div>
+                <button type="submit" class="btn btn-primary btn-block">Sign Up</button>
+                <p class="form-footer">Already have an account? <a href="#" onclick="showLogin()">Login</a></p>
+            </form>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <p>&copy; 2025 SkillSwap. Exchange skills, grow together.</p>
+        </div>
+    </footer>
+
+    <script src="app.js"></script>
+</body>
+</html>

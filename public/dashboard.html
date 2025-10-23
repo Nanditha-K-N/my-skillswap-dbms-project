@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard - SkillSwap</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="dashboard.css">
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="container">
+            <div class="nav-brand">
+                <h1>🔄 SkillSwap</h1>
+            </div>
+            <div class="nav-links">
+                <a href="dashboard.html">Dashboard</a>
+                <a href="#" onclick="showProfileModal()">My Profile</a>
+                <a href="#" onclick="logout()">Logout</a>
+            </div>
+        </div>
+    </nav>
+
+    <div class="dashboard-container">
+        <!-- Sidebar -->
+        <aside class="sidebar">
+            <div class="user-info">
+                <div class="avatar">👤</div>
+                <h3 id="userName">Loading...</h3>
+                <p id="userCity">City</p>
+                <div class="rating">
+                    ⭐ <span id="userRating">0.00</span>
+                </div>
+            </div>
+            <nav class="sidebar-nav">
+                <a href="#" class="active" onclick="showSection('browse')">🔍 Browse Skills</a>
+                <a href="#" onclick="showSection('mySkills')">📚 My Skills</a>
+                <a href="#" onclick="showSection('matches')">🤝 Matches</a>
+                <a href="#" onclick="showSection('feedback')">💬 Feedback</a>
+            </nav>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <!-- Browse Skills Section -->
+            <section id="browseSection" class="content-section active">
+                <h2>Browse Available Skills</h2>
+                <div class="search-bar">
+                    <input type="text" id="skillSearch" placeholder="Search for skills...">
+                    <button class="btn btn-primary" onclick="searchSkills()">Search</button>
+                </div>
+                <div class="skills-grid" id="allSkills">
+                    <!-- Skills will be loaded here -->
+                </div>
+            </section>
+
+            <!-- My Skills Section -->
+            <section id="mySkillsSection" class="content-section">
+                <h2>My Skills</h2>
+                <div class="skills-management">
+                    <div class="skill-category">
+                        <h3>Skills I Offer</h3>
+                        <button class="btn btn-primary" onclick="showAddSkillModal('offer')">+ Add Skill to Offer</button>
+                        <div id="offeredSkills" class="skills-list">
+                            <!-- Will be populated -->
+                        </div>
+                    </div>
+                    <div class="skill-category">
+                        <h3>Skills I Want to Learn</h3>
+                        <button class="btn btn-secondary" onclick="showAddSkillModal('want')">+ Add Skill to Learn</button>
+                        <div id="wantedSkills" class="skills-list">
+                            <!-- Will be populated -->
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Matches Section -->
+            <section id="matchesSection" class="content-section">
+                <h2>My Matches</h2>
+                <div class="matches-grid" id="matchesList">
+                    <!-- Matches will be loaded here -->
+                </div>
+            </section>
+
+            <!-- Feedback Section -->
+            <section id="feedbackSection" class="content-section">
+                <h2>Feedback</h2>
+                <div id="feedbackList">
+                    <!-- Feedback will be loaded here -->
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <!-- Add Skill Modal -->
+    <div id="addSkillModal" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="closeModal('addSkillModal')">&times;</span>
+            <h2 id="addSkillTitle">Add Skill</h2>
+            <form id="addSkillForm" onsubmit="handleAddSkill(event)">
+                <div class="form-group">
+                    <label for="skillSelect">Select Skill</label>
+                    <select id="skillSelect" required>
+                        <option value="">Choose a skill...</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="proficiency">Proficiency Level</label>
+                    <select id="proficiency" required>
+                        <option value="beginner">Beginner</option>
+                        <option value="intermediate">Intermediate</option>
+                        <option value="advanced">Advanced</option>
+                    </select>
+                </div>
+                <input type="hidden" id="skillType">
+                <button type="submit" class="btn btn-primary btn-block">Add Skill</button>
+            </form>
+        </div>
+    </div>
+
+    <script src="dashboard.js"></script>
+</body>
+</html>
