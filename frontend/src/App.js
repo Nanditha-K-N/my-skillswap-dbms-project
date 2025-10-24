@@ -6,6 +6,7 @@ import Login from "./components/Login";
 import Skills from "./components/Skills";
 import Feedback from "./components/Feedback";
 import Dashboard from "./components/Dashboard";
+import TestMatch from "./components/TestMatch";
 
 function App() {
   return (
@@ -19,6 +20,7 @@ function App() {
           <Route path="/skills" element={<Skills />} />
           <Route path="/feedback" element={<Feedback />} />
           <Route path="/dashboard" element={<Dashboard />} />
+          <Route path="/test-match" element={<TestMatch />} />
         </Routes>
       </div>
     </Router>

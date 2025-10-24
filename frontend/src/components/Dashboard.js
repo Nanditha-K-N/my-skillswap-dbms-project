@@ -69,20 +69,39 @@ export default function Dashboard() {
   };
 
   const handleSendMatchRequest = async (otherUserId) => {
-    if (!currentUser?.user_id) return;
+    console.log('=== SEND MATCH REQUEST CLICKED ===');
+    console.log('Current user:', currentUser);
+    console.log('Other user ID:', otherUserId);
+    
+    if (!currentUser?.user_id) {
+      console.error('❌ No current user found in localStorage!');
+      alert('You must be logged in to send match requests');
+      return;
+    }
+    
+    const matchData = {
+      user1_id: currentUser.user_id,
+      user2_id: otherUserId,
+      status: 'pending'
+    };
+    
+    console.log('Sending match data:', matchData);
+    
     try {
-      await addMatch({
-        user1_id: currentUser.user_id,
-        user2_id: otherUserId,
-        status: 'pending'
-      });
+      const result = await addMatch(matchData);
+      console.log('✅ Match created successfully:', result);
       alert('Match request sent!');
-      loadSuggestions(); // Refresh suggestions
+      
+      console.log('Refreshing suggestions...');
+      loadSuggestions();
+      
+      console.log('Refreshing matches list...');
       const updatedMatches = await getMatches();
+      console.log('Updated matches:', updatedMatches);
       setMatches(updatedMatches);
     } catch (err) {
-      console.error('Error sending match request:', err);
-      alert('Failed to send match request');
+      console.error('❌ Error sending match request:', err);
+      alert('Failed to send match request: ' + err.message);
     }
   };
 

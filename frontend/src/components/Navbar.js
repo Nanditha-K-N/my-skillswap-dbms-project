@@ -11,6 +11,7 @@ export default function Navbar() {
           <Link className="hover:text-yellow-300" to="/skills">Skills</Link>
           <Link className="hover:text-yellow-300" to="/feedback">Feedback</Link>
           <Link className="hover:text-yellow-300" to="/dashboard">Dashboard</Link>
+          <Link className="hover:text-yellow-300" to="/test-match">🧪 Test</Link>
         </div>
       </div>
     </nav>

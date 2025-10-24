@@ -58,12 +58,28 @@ export const getMatches = async () => {
 };
 
 export const addMatch = async (matchData) => {
-  const res = await fetch(`${API_BASE}/matches/add`, {
-    method: "POST",
-    headers: { "Content-Type": "application/json" },
-    body: JSON.stringify(matchData),
-  });
-  return res.json();
+  console.log('API: Sending POST to /matches/add with data:', matchData);
+  try {
+    const res = await fetch(`${API_BASE}/matches/add`, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(matchData),
+    });
+    console.log('API: Response status:', res.status, res.statusText);
+    
+    if (!res.ok) {
+      const errorText = await res.text();
+      console.error('API: Error response body:', errorText);
+      throw new Error(`HTTP ${res.status}: ${errorText}`);
+    }
+    
+    const data = await res.json();
+    console.log('API: Response data:', data);
+    return data;
+  } catch (error) {
+    console.error('API: Network or parsing error:', error);
+    throw error;
+  }
 };
 
 export const getMatchSuggestions = async (userId) => {
