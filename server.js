@@ -12,12 +12,14 @@ const userRoutes = require('./routes/users');
 const skillRoutes = require('./routes/skills');
 const matchRoutes = require('./routes/matches');
 const feedbackRoutes = require('./routes/feedback');
+const userSkillsRoutes = require('./routes/user-skills');
 
 // Use routes
 app.use('/users', userRoutes);
 app.use('/skills', skillRoutes);
 app.use('/matches', matchRoutes);
 app.use('/feedback', feedbackRoutes);
+app.use('/user-skills', userSkillsRoutes);
 
 // Test route
 app.get('/', (req, res) => {

@@ -20,4 +20,17 @@ router.post('/add', (req, res) => {
     });
 });
 
+// Simple email/password login (uses Users.password_hash as plain text for demo)
+router.post('/login', (req, res) => {
+    const { email, password } = req.body;
+    if (!email || !password) return res.status(400).json({ error: 'email and password required' });
+    const sql = 'SELECT * FROM Users WHERE email = ? AND password_hash = ?';
+    connection.query(sql, [email, password], (err, results) => {
+        if (err) return res.status(500).json({ error: err });
+        if (results.length === 0) return res.status(401).json({ error: 'Invalid credentials' });
+        const user = results[0];
+        res.json(user);
+    });
+});
+
 module.exports = router;
